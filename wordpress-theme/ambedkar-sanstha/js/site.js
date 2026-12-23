@@ -1,0 +1,73 @@
+{
+  // भाषा बदल / Language switch: English is in the page, Marathi is in each element's data-mr
+  const ATTRS = ['alt', 'aria-label', 'content'], items = [];
+  for (const el of document.querySelectorAll('[data-mr]')) items.push({ el, en: el.textContent, mr: el.dataset.mr });
+  for (const at of ATTRS) for (const el of document.querySelectorAll('[data-mr-' + at + ']')) items.push({ el, at, en: el.getAttribute(at), mr: el.getAttribute('data-mr-' + at) });
+  const titleEn = document.title;
+  const setLang = lang => {
+    document.documentElement.lang = lang;
+    for (const i of items) i.at ? i.el.setAttribute(i.at, i[lang]) : i.el.textContent = i[lang];
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+    if (document.body.dataset.titleMr) document.title = lang === 'mr' ? document.body.dataset.titleMr : titleEn;
+    try { sessionStorage.setItem('lang', lang); } catch {}
+  };
+  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang));
+  // New visits open in English; a refresh in the same tab keeps the chosen language
+  try { if (sessionStorage.getItem('lang') === 'mr') setLang('mr'); } catch {}
+
+  const btn = document.getElementById('menu'), nav = document.getElementById('nav');
+  const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  // पोस्टर त्याच पानावर मोठे दाखवणे
+  const box = document.getElementById('poster');
+  for (const a of document.querySelectorAll('[data-poster]')) a.addEventListener('click', e => {
+    e.preventDefault(); box.querySelector('img').src = a.href; box.showModal();
+  });
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+  // "सहभागी व्हा" मधील दुव्यावरून फॉर्मचा विषय निवडणे
+  const form = document.getElementById('form'), PHONE = '917666511130';
+  for (const a of document.querySelectorAll('[data-topic]')) a.addEventListener('click', () => { if (form) form.elements.topic.value = a.dataset.topic; });
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements, extra = f.msg.value.trim();
+    const mr = document.documentElement.lang === 'mr';
+    const text = encodeURIComponent((mr ? 'नमस्कार, माझे नाव ' : 'Hello, my name is ') + f.name.value.trim() + (mr ? '.\nविषय: ' : '.\nSubject: ') + f.topic.selectedOptions[0].text + (extra ? '\n' + extra : ''));
+    if (e.submitter && e.submitter.value === 'sms') location.href = 'sms:+' + PHONE + '?&body=' + text;
+    else window.open('https://wa.me/' + PHONE + '?text=' + text, '_blank', 'noopener');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('.top')) set(false); });
+
+  // Phone bar: appears after the first screen, steps aside while the form is in view
+  const dock = document.getElementById('dock'), hero = document.getElementById('hero'), seen = { hero: !!hero, form: false };
+  const dockEye = new IntersectionObserver(list => {
+    for (const x of list) seen[x.target.id] = x.isIntersecting;
+    dock.classList.toggle('away', seen.hero || seen.form);
+  });
+  if (hero) { dockEye.observe(hero); dock.classList.add('away'); }
+  if (form) dockEye.observe(form);
+
+  // Mark the menu link of the section being read
+  const links = { about: 'about', work: 'work', notebooks: 'work', trees: 'work', words: 'words', people: 'people', join: 'join', contact: 'contact' };
+  const navEye = new IntersectionObserver(list => {
+    for (const x of list) {
+      const a = nav.querySelector('a[href$="#' + (links[x.target.id] || 'none') + '"]');
+      if (x.isIntersecting) { nav.querySelectorAll('[aria-current]').forEach(n => n.removeAttribute('aria-current')); if (a) a.setAttribute('aria-current', 'true'); }
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  if (hero) for (const id of ['hero', ...Object.keys(links)]) navEye.observe(document.getElementById(id));
+
+  // Gentle entrance while scrolling. Without JavaScript, or with reduced motion, everything is simply visible
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const show = new IntersectionObserver(list => {
+      for (const x of list) if (x.isIntersecting) { x.target.classList.remove('pre'); show.unobserve(x.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (const el of document.querySelectorAll('.about > *, .work-head, .card, .head-row, .books .copy, .trees .wrap > *, .words figure, blockquote, .people h2, .pair > div, .join h2, .ways li, .contact .wrap > *')) {
+      if (el.getBoundingClientRect().top < innerHeight) continue;
+      el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 4);
+      el.classList.add('rv', 'pre'); show.observe(el);
+    }
+  }
+}
