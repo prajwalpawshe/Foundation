@@ -19,6 +19,15 @@
   const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
   btn.addEventListener('click', () => set(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  // Phones show the first five aims until the button is pressed
+  const aims = document.getElementById('aims');
+  if (aims) {
+    aims.classList.add('short');
+    aims.querySelector('button').addEventListener('click', () => {
+      aims.classList.remove('short');
+      const next = aims.querySelector('li:nth-child(6)'); next.tabIndex = -1; next.focus({ preventScroll: true });
+    });
+  }
   // पोस्टर त्याच पानावर मोठे दाखवणे
   const box = document.getElementById('poster');
   for (const a of document.querySelectorAll('[data-poster]')) a.addEventListener('click', e => {
@@ -50,7 +59,7 @@
   if (form) dockEye.observe(form);
 
   // Mark the menu link of the section being read
-  const links = { about: 'about', work: 'work', notebooks: 'work', trees: 'work', words: 'words', people: 'people', join: 'join', contact: 'contact' };
+  const links = { about: 'about', aims: 'about', work: 'work', notebooks: 'work', trees: 'work', words: 'words', people: 'people', join: 'join', contact: 'contact' };
   const navEye = new IntersectionObserver(list => {
     for (const x of list) {
       const a = nav.querySelector('a[href$="#' + (links[x.target.id] || 'none') + '"]');
@@ -64,7 +73,7 @@
     const show = new IntersectionObserver(list => {
       for (const x of list) if (x.isIntersecting) { x.target.classList.remove('pre'); show.unobserve(x.target); }
     }, { rootMargin: '0px 0px -8% 0px' });
-    for (const el of document.querySelectorAll('.about > *, .work-head, .card, .head-row, .books .copy, .trees .wrap > *, .words figure, blockquote, .people h2, .pair > div, .join h2, .ways li, .contact .wrap > *')) {
+    for (const el of document.querySelectorAll('.about > *, .aims h2, .aims ol, .work-head, .card, .head-row, .books .copy, .trees .wrap > *, .words figure, blockquote, .people h2, .pair > div, .join h2, .ways li, .contact .wrap > *')) {
       if (el.getBoundingClientRect().top < innerHeight) continue;
       el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 4);
       el.classList.add('rv', 'pre'); show.observe(el);

@@ -48,6 +48,30 @@
     </div>
   </section>
 
+  <section class="band aims" id="aims">
+    <div class="wrap">
+      <h2 data-mr="संस्थेची उद्दिष्टे">Our aims</h2>
+      <ol>
+        <li data-mr="डॉ. बाबासाहेब आंबेडकर यांच्या समता, स्वातंत्र्य, बंधुता आणि न्याय या विचारांचा प्रसार करणे.">Spread Dr. Babasaheb Ambedkar’s ideas of equality, liberty, fraternity and justice.</li>
+        <li data-mr="शिक्षण, सामाजिक जागृती आणि कौशल्य विकासाद्वारे युवक व महिलांना सक्षम बनवणे.">Empower young people and women through education, social awareness and skill development.</li>
+        <li data-mr="आर्थिकदृष्ट्या दुर्बल, गरजू, दिव्यांग, विधवा आणि निराधार व्यक्तींना मदत करणे.">Help people who are economically weak, in need, disabled, widowed or destitute.</li>
+        <li data-mr="विद्यार्थ्यांसाठी मोफत शैक्षणिक साहित्य, शिष्यवृत्ती, मार्गदर्शन व करिअर समुपदेशन उपलब्ध करून देणे.">Provide students with free school materials, scholarships, guidance and career counselling.</li>
+        <li data-mr="बेरोजगार युवक-युवतींना कौशल्य प्रशिक्षण, रोजगार व स्वयंरोजगाराच्या संधी उपलब्ध करून देण्यासाठी प्रयत्न करणे.">Work to give unemployed young people skills training and opportunities for jobs and self-employment.</li>
+        <li data-mr="महिला सक्षमीकरण, महिला सुरक्षा आणि महिला हक्कांविषयी जनजागृती करणे.">Raise awareness of women’s empowerment, women’s safety and women’s rights.</li>
+        <li data-mr="सामाजिक अन्याय, भ्रष्टाचार, भेदभाव आणि शोषणाविरुद्ध कायदेशीर व लोकशाही मार्गाने लढा देणे.">Fight social injustice, corruption, discrimination and exploitation by legal and democratic means.</li>
+        <li data-mr="संविधानातील मूलभूत अधिकार, कर्तव्ये आणि नागरिकांचे हक्क याविषयी जनजागृती करणे.">Raise awareness of the fundamental rights, duties and civil rights in the Constitution.</li>
+        <li data-mr="आरोग्य शिबिरे, रक्तदान शिबिरे, नेत्रतपासणी, पर्यावरण संवर्धन व स्वच्छता अभियान राबविणे.">Hold health, blood donation and eye check-up camps, and environment and cleanliness drives.</li>
+        <li data-mr="वृक्षारोपण, जलसंवर्धन आणि पर्यावरण संरक्षणासाठी उपक्रम आयोजित करणे.">Organise tree plantation, water conservation and environmental protection activities.</li>
+        <li data-mr="व्यसनमुक्ती, बालहक्क, ज्येष्ठ नागरिक कल्याण आणि सामाजिक ऐक्य वाढविण्यासाठी कार्यक्रम आयोजित करणे.">Organise programmes on freedom from addiction, child rights, senior citizens’ welfare and social unity.</li>
+        <li data-mr="नैसर्गिक आपत्ती किंवा आपत्कालीन परिस्थितीत मदत व पुनर्वसन कार्य करणे.">Carry out relief and rehabilitation work in natural disasters and emergencies.</li>
+        <li data-mr="शासनाच्या विविध लोककल्याणकारी योजनांची माहिती नागरिकांपर्यंत पोहोचवून त्यांना लाभ मिळवून देण्यासाठी मदत करणे.">Inform citizens about government welfare schemes and help them receive the benefits.</li>
+        <li data-mr="माहितीचा अधिकार (RTI), ग्राहक हक्क आणि इतर कायदेशीर हक्कांबाबत जनजागृती करणे.">Raise awareness of the Right to Information (RTI), consumer rights and other legal rights.</li>
+        <li data-mr="समाजातील सर्व घटकांना समान संधी, सन्मान आणि न्याय मिळवून देण्यासाठी कार्य करणे.">Work so that every section of society receives equal opportunity, dignity and justice.</li>
+      </ol>
+      <button class="btn" type="button" data-mr="सर्व १५ उद्दिष्टे पाहा">Show all 15 aims</button>
+    </div>
+  </section>
+
   <div class="wrap work-head" id="work">
     <h2 data-mr="आमचे उपक्रम">Our work</h2>
   </div>
