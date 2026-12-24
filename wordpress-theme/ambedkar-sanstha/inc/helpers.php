@@ -39,6 +39,7 @@ function sanstha_blog_url() {
 	return $p ? get_permalink( $p ) : home_url( '/' );
 }
 function sanstha_current( $where ) {
+	if ( 'donors' === $where ) { echo is_page( 'donors' ) ? ' aria-current="page"' : ''; return; }
 	$on = 'events' === $where ? ( is_post_type_archive( 'sanstha_event' ) || is_singular( 'sanstha_event' ) ) : ( is_home() || is_singular( 'post' ) || is_category() );
 	echo $on ? ' aria-current="page"' : '';
 }

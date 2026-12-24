@@ -51,6 +51,7 @@
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>#work" data-mr="उपक्रम">Our work</a>
       <a href="<?php echo esc_url( get_post_type_archive_link( 'sanstha_event' ) ); ?>"<?php sanstha_current( 'events' ); ?> data-mr="कार्यक्रम">Events</a>
       <a href="<?php echo esc_url( sanstha_blog_url() ); ?>"<?php sanstha_current( 'blog' ); ?> data-mr="ब्लॉग">Blog</a>
+      <?php if ( sanstha_donors_url() ) : ?><a href="<?php echo esc_url( sanstha_donors_url() ); ?>"<?php sanstha_current( 'donors' ); ?> data-mr="देणगीदार">Donors</a><?php endif; ?>
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>#people" data-mr="पदाधिकारी">Office-bearers</a>
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>#contact" data-mr="संपर्क">Contact</a>
       <a class="btn" href="<?php echo esc_url( home_url( '/' ) ); ?>#join" data-mr="सहभागी व्हा">Get involved</a>

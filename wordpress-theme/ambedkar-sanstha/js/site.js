@@ -68,6 +68,45 @@
   }, { rootMargin: '-40% 0px -55% 0px' });
   if (hero) for (const id of ['hero', ...Object.keys(links)]) navEye.observe(document.getElementById(id));
 
+  // Donors: slides on by itself every 2 seconds. Waits while a visitor points at, touches or tabs into it
+  const slider = document.getElementById('donors');
+  if (slider) {
+    const DELAY = 2000; // milliseconds each donor stays still
+    const track = slider.querySelector('.track'), bar = slider.querySelector('.slide-nav'), hold = bar.querySelector('.hold'), dots = [...bar.querySelectorAll('.dot')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, n = dots.length;
+    let on = !still, over = false, touch = false, visible = false, timer, copy;
+    const step = () => track.clientWidth + parseFloat(getComputedStyle(track).columnGap);
+    const at = () => Math.round(track.scrollLeft / step());
+    const go = i => track.scrollTo({ left: i * step(), behavior: still ? 'auto' : 'smooth' });
+    // After the last donor a copy of the first slides in, then the real first takes its place unseen
+    const settle = () => {
+      if (!copy || at() < n) return;
+      track.scrollTo({ left: 0, behavior: 'instant' }); copy.remove(); copy = null;
+    };
+    const next = () => {
+      if (at() < n - 1) return go(at() + 1);
+      if (!copy) { copy = track.children[0].cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.append(copy); }
+      go(n);
+    };
+    const wait = () => {
+      clearTimeout(timer);
+      if (on && visible && !over && !touch && n > 1 && !document.hidden && !slider.querySelector(':focus-visible')) timer = setTimeout(next, DELAY);
+      else timer = setTimeout(wait, 300);
+    };
+    const mark = () => dots.forEach((d, i) => i === at() % n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    let quiet;
+    track.addEventListener('scroll', () => { mark(); clearTimeout(timer); clearTimeout(quiet); quiet = setTimeout(() => { if (!touch) settle(); wait(); }, 120); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); wait(); }));
+    const press = () => hold.setAttribute('aria-pressed', !on);
+    hold.addEventListener('click', () => { on = !on; press(); wait(); });
+    slider.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; wait(); } });
+    slider.addEventListener('pointerleave', () => { over = false; wait(); });
+    track.addEventListener('touchstart', () => { touch = true; wait(); }, { passive: true });
+    for (const t of ['touchend', 'touchcancel']) track.addEventListener(t, () => { touch = false; wait(); });
+    new IntersectionObserver(l => { visible = l[l.length - 1].isIntersecting; wait(); }, { threshold: .3 }).observe(track);
+    bar.hidden = n < 2; press(); mark(); wait();
+  }
+
   // Gentle entrance while scrolling. Without JavaScript, or with reduced motion, everything is simply visible
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const show = new IntersectionObserver(list => {

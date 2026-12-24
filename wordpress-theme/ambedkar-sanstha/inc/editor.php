@@ -52,8 +52,8 @@ add_action( 'wp_dashboard_setup', function () {
 		foreach ( array( array( 'dashboard_primary', 'side' ), array( 'dashboard_quick_press', 'side' ), array( 'dashboard_activity', 'normal' ), array( 'dashboard_right_now', 'normal' ) ) as $w ) { remove_meta_box( $w[0], 'dashboard', $w[1] ); }
 	}
 	add_meta_box( 'sanstha_start', 'नमस्कार! आज काय करायचे आहे?', function () {
-		printf( '<p><a class="button button-primary button-hero" href="%s">नवीन ब्लॉग लिहा</a> <a class="button button-primary button-hero" href="%s">नवीन कार्यक्रम जोडा</a> <a class="button button-hero" href="%s" target="_blank">वेबसाइट पाहा</a></p>', esc_url( admin_url( 'post-new.php' ) ), esc_url( admin_url( 'post-new.php?post_type=sanstha_event' ) ), esc_url( home_url( '/' ) ) );
-		echo '<ol><li>शीर्षक आणि मजकूर लिहा.</li><li>उजवीकडे फोटो निवडा.</li><li>ब्लॉगसाठी विभाग निवडा, जसे Mumbai updates. कार्यक्रमासाठी दिनांक, वेळ आणि स्थळ भरा.</li><li>निळे "Publish / प्रकाशित करा" बटण दाबा.</li></ol>';
+		printf( '<p><a class="button button-primary button-hero" href="%s">नवीन ब्लॉग लिहा</a> <a class="button button-primary button-hero" href="%s">नवीन कार्यक्रम जोडा</a> <a class="button button-primary button-hero" href="%s">नवीन देणगीदार जोडा</a> <a class="button button-hero" href="%s" target="_blank">वेबसाइट पाहा</a></p>', esc_url( admin_url( 'post-new.php' ) ), esc_url( admin_url( 'post-new.php?post_type=sanstha_event' ) ), esc_url( admin_url( 'post-new.php?post_type=sanstha_donor' ) ), esc_url( home_url( '/' ) ) );
+		echo '<ol><li>शीर्षक आणि मजकूर लिहा.</li><li>उजवीकडे फोटो निवडा.</li><li>ब्लॉगसाठी विभाग निवडा, जसे Mumbai updates. कार्यक्रमासाठी दिनांक, वेळ आणि स्थळ भरा. देणगीदारासाठी काय मदत केली ते लिहा आणि संमतीची खूण करा.</li><li>निळे "Publish / प्रकाशित करा" बटण दाबा.</li></ol>';
 	}, 'dashboard', 'normal', 'high' );
 } );
 add_action( 'admin_menu', function () {

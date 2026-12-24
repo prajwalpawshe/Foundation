@@ -3,6 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 require get_theme_file_path( 'inc/helpers.php' );
 require get_theme_file_path( 'inc/events.php' );
+require get_theme_file_path( 'inc/donors.php' );
 require get_theme_file_path( 'inc/editor.php' );
 require get_theme_file_path( 'inc/first-run.php' );
 

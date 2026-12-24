@@ -1,1 +1,16 @@
-{"preferredVersions":{"php":"8.3","wp":"latest"},"steps":[{"step":"activateTheme","themeFolderName":"ambedkar-sanstha"}]}
+{
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "activateTheme",
+      "themeFolderName": "ambedkar-sanstha"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH.'wp-admin/includes/image.php';\n$up=wp_upload_bits('sample.jpg',null,file_get_contents(get_theme_file_path('images/students.jpg'))); $att=wp_insert_attachment(array('post_mime_type'=>'image/jpeg','post_title'=>'Sample','post_status'=>'inherit'),$up['file']); wp_update_attachment_metadata($att,wp_generate_attachment_metadata($att,$up['file']));\nforeach(array(array('5','५','both','Sample: money and school bags','नमुना: आर्थिक मदत आणि शाळेच्या बॅगा',''),array('4','४','goods','Sample: saplings for tree plantation','नमुना: वृक्षारोपणासाठी रोपे','1'),array('3','३','money','Sample: financial help for a programme','नमुना: कार्यक्रमासाठी आर्थिक मदत','1'),array('2','२','goods','Sample: books for students','नमुना: विद्यार्थ्यांसाठी पुस्तके','1'),array('1','१','goods','Sample: notebooks for students','नमुना: विद्यार्थ्यांसाठी वह्या','1')) as $i=>$d){$id=wp_insert_post(array('post_type'=>'sanstha_donor','post_status'=>'publish','post_title'=>'Sample donor '.$d[0],'post_date'=>gmdate('Y-m-d H:i:s',time()-864000+$i*3600))); foreach(array('title_mr'=>'नमुना देणगीदार '.$d[1],'kind'=>$d[2],'gave'=>$d[3],'gave_mr'=>$d[4],'agreed'=>$d[5]) as $k=>$v)update_post_meta($id,'_sanstha_'.$k,$v); update_post_meta($id,'_sanstha_message','This is a sample. Write a few lines here about the donor and how the help was used.'); update_post_meta($id,'_sanstha_message_mr','हा नमुना आहे. देणगीदाराविषयी आणि मदतीचा उपयोग कसा झाला याविषयी इथे थोडक्यात लिहा.'); if($i%2)set_post_thumbnail($id,$att);}"
+    }
+  ]
+}
