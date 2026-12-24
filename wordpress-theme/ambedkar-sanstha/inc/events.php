@@ -51,8 +51,8 @@ function sanstha_event_facts( $e ) {
 function sanstha_event_card( $e ) {
 	$id = $e['id'];
 	echo '<li class="card"><div class="pic">';
-	if ( has_post_thumbnail( $id ) ) { echo get_the_post_thumbnail( $id, 'sanstha-card', array( 'alt' => '' ) ); } else { echo '<span class="nopic">'; sanstha_icon( 'cal' ); echo '</span>'; }
-	sanstha_badge( $e['state'] );
+	if ( has_post_thumbnail( $id ) ) { echo get_the_post_thumbnail( $id, 'sanstha-card', array( 'alt' => '' ) ); } else { sanstha_nopic( 'cal', $id ); }
+	sanstha_badge( $e['state'] ); sanstha_leaf( $e['date'] );
 	echo '</div><div class="txt"><h3><a href="' . esc_url( get_permalink( $id ) ) . '"' . ( ( $m = sanstha_mr( $id, 'title' ) ) ? ' data-mr="' . esc_attr( $m ) . '"' : '' ) . '>' . esc_html( get_the_title( $id ) ) . '</a></h3>';
 	sanstha_event_facts( $e );
 	echo '</div></li>';

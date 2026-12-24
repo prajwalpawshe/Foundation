@@ -97,6 +97,7 @@
     let quiet;
     track.addEventListener('scroll', () => { mark(); clearTimeout(timer); clearTimeout(quiet); quiet = setTimeout(() => { if (!touch) settle(); wait(); }, 120); });
     dots.forEach((d, i) => d.addEventListener('click', () => { go(i); wait(); }));
+    for (const b of document.querySelectorAll('[data-donor]')) b.addEventListener('click', () => { on = false; press(); go(+b.dataset.donor); slider.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); });
     const press = () => hold.setAttribute('aria-pressed', !on);
     hold.addEventListener('click', () => { on = !on; press(); wait(); });
     slider.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; wait(); } });
@@ -107,12 +108,28 @@
     bar.hidden = n < 2; press(); mark(); wait();
   }
 
+  // Countdown to coming events, in the digits of the chosen language
+  const counts = [...document.querySelectorAll('.count')];
+  if (counts.length) {
+    const tick = () => {
+      const mr = document.documentElement.lang === 'mr';
+      for (const c of counts) {
+        const units = [...c.querySelectorAll('[data-u]')], left = Math.max(0, new Date(c.dataset.to) - Date.now()) / 6e4;
+        const v = { d: units.length > 1 ? Math.floor(left / 1440) : Math.ceil(left / 1440), h: Math.floor(left / 60) % 24, m: Math.floor(left) % 60 };
+        for (const u of units) { u.textContent = String(v[u.dataset.u]).replace(/\d/g, n => mr ? '०१२३४५६७८९'[n] : n); u.parentElement.hidden = false; }
+        c.hidden = left <= 0;
+      }
+    };
+    tick(); setInterval(tick, 15000);
+    new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
   // Gentle entrance while scrolling. Without JavaScript, or with reduced motion, everything is simply visible
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const show = new IntersectionObserver(list => {
       for (const x of list) if (x.isIntersecting) { x.target.classList.remove('pre'); show.unobserve(x.target); }
     }, { rootMargin: '0px 0px -8% 0px' });
-    for (const el of document.querySelectorAll('.about > *, .aims h2, .aims ol, .work-head, .card, .head-row, .books .copy, .trees .wrap > *, .words figure, blockquote, .people h2, .pair > div, .join h2, .ways li, .contact .wrap > *')) {
+    for (const el of document.querySelectorAll('.next-event, .moment, .thanks, .about > *, .aims h2, .aims ol, .work-head, .card, .head-row, .books .copy, .trees .wrap > *, .words figure, blockquote, .people h2, .pair > div, .join h2, .ways li, .contact .wrap > *')) {
       if (el.getBoundingClientRect().top < innerHeight) continue;
       el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 4);
       el.classList.add('rv', 'pre'); show.observe(el);

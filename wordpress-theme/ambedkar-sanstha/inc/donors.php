@@ -38,11 +38,11 @@ function sanstha_donor_card( $p ) {
 	$kind  = isset( $kinds[ $kind ] ) ? $kinds[ $kind ] : $kinds['money'];
 	$name  = $ok ? array( get_the_title( $p ), sanstha_mr( $p->ID, 'title' ) ) : array( 'A well-wisher', 'एक हितचिंतक' );
 	echo '<li class="donor"><div class="face-card"><div class="pic">';
-	if ( $ok && has_post_thumbnail( $p ) ) { echo get_the_post_thumbnail( $p, 'sanstha-face', array( 'alt' => '', 'loading' => 'eager' ) ); } else { echo '<span class="nopic"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 21a9 7.5 0 0 1 18 0z"/></svg></span>'; }
+	if ( $ok && has_post_thumbnail( $p ) ) { echo get_the_post_thumbnail( $p, 'sanstha-face', array( 'alt' => '', 'loading' => 'eager' ) ); } else { echo '<span class="nopic">'; sanstha_wheel( 'bg-wheel' ); echo '<svg class="ico person" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 21a9 7.5 0 0 1 18 0z"/></svg></span>'; }
 	echo '</div><div class="strip">';
 	sanstha_t( 'h3', $name[0], $name[1] );
 	sanstha_t( 'p', $kind[0], $kind[1] );
-	echo '</div></div><div class="about-donor">';
+	echo '</div></div><div class="about-donor">'; sanstha_wheel( 'bg-wheel' );
 	echo '<div class="again" aria-hidden="true">'; sanstha_t( 'p', $name[0], $name[1] ); echo '</div>';
 	foreach ( array( 'gave', 'message' ) as $k ) {
 		$en = (string) get_post_meta( $p->ID, "_sanstha_$k", true );

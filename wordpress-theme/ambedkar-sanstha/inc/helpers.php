@@ -29,7 +29,7 @@ function sanstha_time( $hi ) {
 	return array( $h12 . ':' . $x[2] . ( $h < 12 ? ' am' : ' pm' ), $part . ' ' . sanstha_digits( $h12 . ( '00' === $x[2] ? '' : ':' . $x[2] ) ) . ' वाजता' );
 }
 function sanstha_excerpt( $html, $words = 26 ) {
-	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $html ) ), $words, '…' );
+	return wp_trim_words( wp_strip_all_tags( str_replace( '<', ' <', strip_shortcodes( $html ) ) ), $words, '…' );
 }
 function sanstha_mr( $id, $what ) {
 	return (string) get_post_meta( $id, "_sanstha_{$what}_mr", true );
@@ -64,11 +64,9 @@ function sanstha_body() {
 	echo '</div>';
 	if ( $mr ) { echo '<div class="prose" data-only="mr" lang="mr">' . apply_filters( 'the_content', wp_kses_post( $mr ) ) . '</div>'; } // phpcs:ignore
 }
-function sanstha_page_head( $en, $mr = '', $sub_en = '', $sub_mr = '' ) {
-	echo '<section class="page-head"><svg class="wheel" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff"><circle cx="100" cy="100" r="97" stroke-width="3"/><circle cx="100" cy="100" r="56" stroke-width="80" pathLength="240" stroke-dasharray=".8 9.2"/><circle cx="100" cy="100" r="15" stroke-width="3"/></g></svg><div class="wrap">';
-	sanstha_t( 'h1', $en, $mr );
-	if ( $sub_en ) { sanstha_t( 'p', $sub_en, $sub_mr ); }
-	echo '</div></section>';
+function sanstha_cat_icon( $slug ) {
+	$n = array( 'mumbai-updates' => 'org', 'sanstha-news' => 'flame', 'education' => 'book' );
+	return isset( $n[ $slug ] ) ? $n[ $slug ] : 'book';
 }
 function sanstha_share() {
 	$u = 'https://wa.me/?text=' . rawurlencode( html_entity_decode( get_the_title(), ENT_QUOTES ) . "\n" . get_permalink() );

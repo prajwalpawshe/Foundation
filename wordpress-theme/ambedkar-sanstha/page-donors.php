@@ -1,6 +1,6 @@
 <?php get_header(); $donors = sanstha_donors(); ?>
 <main id="main">
-  <?php sanstha_page_head( 'Our donors', 'आमचे देणगीदार', 'Thank you to everyone who has helped the Sanstha with money or materials.', 'संस्थेला आर्थिक किंवा साहित्य स्वरूपात मदत करणाऱ्या प्रत्येकाचे मनःपूर्वक आभार.' ); ?>
+  <?php sanstha_page_head( 'Our donors', 'आमचे देणगीदार', 'Thank you to everyone who has helped the Sanstha with money or materials.', 'संस्थेला आर्थिक किंवा साहित्य स्वरूपात मदत करणाऱ्या प्रत्येकाचे मनःपूर्वक आभार.', array( 'icon' => 'heart' ) ); ?>
   <section class="band"><div class="wrap">
     <?php if ( $donors ) : ?>
     <div class="slider" id="donors" role="region" aria-roledescription="carousel" aria-label="Donors" data-mr-aria-label="देणगीदार">
@@ -10,6 +10,12 @@
         <button type="button" class="hold" aria-pressed="false" aria-label="Pause the slides" data-mr-aria-label="स्लाइड थांबवा"></button>
       </div>
     </div>
+    <?php if ( count( $donors ) > 1 ) : ?>
+    <div class="thanks">
+      <h2 data-mr="मनःपूर्वक आभार">With thanks to</h2>
+      <ul><?php foreach ( $donors as $i => $p ) { $ok = '1' === get_post_meta( $p->ID, '_sanstha_agreed', true ); echo '<li><button type="button" data-donor="' . (int) $i . '">'; sanstha_t( 'span', $ok ? get_the_title( $p ) : 'A well-wisher', $ok ? sanstha_mr( $p->ID, 'title' ) : 'एक हितचिंतक' ); echo '</button></li>'; } ?></ul>
+    </div>
+    <?php endif; ?>
     <?php else : sanstha_t( 'p', 'The names of our donors will appear here soon.', 'देणगीदारांची नावे लवकरच इथे दिसतील.', 'empty' ); endif; ?>
   </div></section>
   <section class="band join"><div class="wrap">

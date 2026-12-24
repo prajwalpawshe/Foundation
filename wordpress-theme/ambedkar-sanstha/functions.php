@@ -2,6 +2,7 @@
 /** Theme setup. Features live in /inc. */
 defined( 'ABSPATH' ) || exit;
 require get_theme_file_path( 'inc/helpers.php' );
+require get_theme_file_path( 'inc/design.php' );
 require get_theme_file_path( 'inc/events.php' );
 require get_theme_file_path( 'inc/donors.php' );
 require get_theme_file_path( 'inc/editor.php' );
